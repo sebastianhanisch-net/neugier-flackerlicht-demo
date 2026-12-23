@@ -62,6 +62,21 @@ with st.container(key="kopf"):
     st.title("💡 " + C.APP_TITLE)
 st.markdown(T.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/neugier-flackerlicht-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lernprogramm sucht in einem kleinen Lager das Ziel. Weil es selten belohnt wird, bekommt es zusätzlich einen Bonus, wenn etwas Unerwartetes passiert.
+
+Eine Lampe, die zufällig flackert, überrascht jedes Mal und lehrt nichts. Bewertet das Programm Unbekanntes anfangs hoch und ist der Bonus stark genug, bleibt es davor sitzen und geht nicht mehr zum Ziel.
+
+Ein Bonus, der mit jedem Mal kleiner wird, lässt es wieder los. In diesen Versuchen half keiner der Boni beim Suchen deutlich.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/neugier-flackerlicht-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Demo", expanded=True):
     st.markdown(T.AUFBAU)
 
@@ -160,11 +175,28 @@ with st.expander("🚧 Wo die Annahmen enden"):
     st.markdown(T.grenzen())
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/neugier-flackerlicht-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Lager aus Feldern mit einer flackernden Lampe. Gesucht ist, ab welcher Bonusstärke der Lerner vor der Lampe sitzen bleibt, und ob er wieder loskommt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $s, a$ | Zustand (mit der Anzeige) und Richtung |
+| $W$ | Zahl der gleich wahrscheinlichen Anzeigen der Lampe |
+| $\beta$ | Stärke des Bonus |
+| $\hat p$ | geschätzte Wahrscheinlichkeit des Nachfolgers |
+| $V^*$ | Wert besten Verhaltens vom Lampenfeld aus |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/neugier-flackerlicht-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATHE)
 
 st.markdown("---")
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
     "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
-    "Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html)."
+    "Mehr zur Reihe: [Erkunden bei seltener Belohnung](https://sebastianhanisch.net/konzepte-erkunden.html)."
 )

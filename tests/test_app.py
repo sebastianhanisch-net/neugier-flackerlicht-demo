@@ -85,6 +85,6 @@ def test_drei_reiter_und_die_drei_klapptexte_am_ende():
     at = _app()
     assert [t.label for t in at.tabs] == ["1 · Vor der Lampe", "2 · Die Schwelle", "3 · Vorübergehend oder für immer"]
     labels = [e.label for e in at.expander]
-    assert labels[0] == "So funktioniert die Demo"
+    assert labels[:2] == ["💬 In einfachen Worten", "So funktioniert die Demo"]
     assert labels[-3:] == ["🔬 Fachteil: Boni, Herleitung der Schwelle, Vergleichsläufe, Literatur", "🚧 Wo die Annahmen enden",
                            "📐 Mathematische Formulierung"]
