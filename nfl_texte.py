@@ -83,7 +83,7 @@ def formel_mit_zahlen(werte, start):
     else:
         g = f"der kleinere von Startwert {start} und V*"
     return (f"**Formel:** β* = (1 − γ) · min(Startwert, V*) / ln W = 0,01 · min(Startwert, V*) / ln {werte}. Hier zählt {g}. "
-            f"Im Median über die 30 Lager ist β* = **{A.beta_text(b)}**.")
+            f"Die Messung nimmt β als Vielfaches der Schwelle des jeweiligen Lagers; im Median über die 30 Lager ist β* = **{A.beta_text(b)}**.")
 
 
 def dauer_tabelle():
@@ -134,6 +134,7 @@ def fachteil_schwelle():
     zwei, opt200, zehn200 = V.werte_zeile(2, "opt", 1.4), V.werte_zeile(200, "opt", 0.5), V.werte_zeile(200, "10", 0.85)
     zwei_17 = V.werte_zeile(2, "opt", 1.7)
     knapp = V.w200_zeile(0.95, 1_000_000)
+    fest_002, fest_005 = V.schwelle_zeile("fehler", 0.02, "fest"), V.schwelle_zeile("fehler", 0.05, "fest")
     geloest_fest = [30 - fest_01["nie"], 30 - fest_1["nie"]]
     geloest_text = ("keiner dieser Läufe" if geloest_fest == [0, 0]
                     else f"nur {geloest_fest[0]} bzw. {geloest_fest[1]} von 30 Läufen")
@@ -145,10 +146,12 @@ Rechnerisch lohnt sich das Bleiben also, wenn β > (1 − γ) · min(q₀, V*) /
 **Wo die Rechnung nicht trifft.** Bei W = 2 sitzt die Mehrheit erst ab 1,7 × Schwelle ({zwei_17['sitzt']} von 30 Läufen); bei 1,4 × sind es
 {zwei['sitzt']} von 30. Bei W = 200 sitzen Läufe schon darunter: mit optimistischem Start {opt200['sitzt']} von 30 bei 0,5 × Schwelle, mit Startwert 10
 {zehn200['sitzt']} von 30 bei 0,85 × Schwelle. In diesen beiden Fällen sitzt nach 300 000 Schritten keiner mehr. Knapp darunter (0,95 ×, optimistisch)
-sitzt dagegen auch nach 1 000 000 Schritten {knapp['sitzt']} von 30. Mit festem Startwert passt die Formel nur nahe der Schwelle: weit darüber sitzen wieder weniger Läufe (Startwert 1, β = 1: {fest_1['sitzt']} von 30).
+sitzt dagegen auch nach 1 000 000 Schritten {knapp['sitzt']} von 30. Bei festem Startwert und sehr großem β sitzen wieder weniger Läufe (Startwert 1,
+W = 50: bei β = 0,02, rund 8 × Schwelle, noch {fest_002['sitzt']} von 30; bei β = 0,05 noch {fest_005['sitzt']}, bei β = 1 noch {fest_1['sitzt']}).
 
-**Warum der Startwert zählt.** Mit festem Startwert 1 liegt die Schwelle viel niedriger: bei W = 50 sitzen bei 0,85 × Schwelle {q[0][1]['sitzt']} von 30
-und bei 1,15 × Schwelle {q[1][1]['sitzt']} von 30 Läufen.
+**Warum der Startwert zählt.** Ein fester Startwert senkt die Schwelle nur, wenn er unter V* liegt; 10 liegt darüber und lässt sie wie beim
+optimistischen Start. Mit festem Startwert 1 liegt sie viel niedriger: bei W = 50 sitzen bei 0,85 × Schwelle {q[0][1]['sitzt']} von 30 und bei
+1,15 × Schwelle {q[1][1]['sitzt']} von 30 Läufen.
 
 **Nicht an der Lampe heißt nicht gelöst.** Bei festem Startwert 1 sitzen bei β = 0,1 nur {fest_01['sitzt']} von 30 und bei β = 1 nur {fest_1['sitzt']}
 von 30 Läufen an der Lampe. Gelöst hat das Lager trotzdem {geloest_text}.
@@ -221,7 +224,7 @@ def grenzen():
 | Eine Welt, eine Belohnung, Tabelle | Gemessen ist das Lager mit drei Räumen und Lampe. Ob die Zahlen anderswo gelten, ist nicht gemessen. |
 | Gleich wahrscheinliche Anzeigen | Die Formel nutzt ln W. Bei schiefer Verteilung müsste die Entropie stehen (nicht gemessen). |
 | Lerner ohne Modell | Q-Learning, kein Planen. Ein planender Lerner mit demselben Bonus ist nicht gemessen. |
-| Formel nicht überall | Bei W = 2 springt der Anteil erst später, bei W = 200 sitzen Läufe schon darunter (nicht alle nur vorübergehend). Mit festem Startwert gilt sie nur nahe der Schwelle (Fachteil). |
+| Formel nicht überall | Bei W = 2 springt der Anteil erst später, bei W = 200 sitzen Läufe schon darunter (nicht alle nur vorübergehend). Bei festem Startwert und sehr großem β sitzen wieder weniger Läufe (Fachteil). |
 | „Für immer“ | Nur bis zur gemessenen Laufdauer, höchstens 1 000 000 Schritte. |
 | Boni nicht vergleichbar | Dasselbe β bedeutet bei den drei Boni etwas anderes. |
 | Nicht gezeigt | Zufallsnetze als Ziel des Fehlers (RND), Modelle, die nur das Beeinflussbare vorhersagen, und das Abziehen der Zufallsstreuung. |

@@ -267,10 +267,31 @@ def test_preset_hilfe_nennt_das_vielfache_der_schwelle():
 
 # --- Grenzen der Formel und der Abstimmung (aus der unabhängigen Aussagenprüfung) --------------------------------------------------------------
 
-def test_fester_startwert_weit_ueber_der_schwelle_sitzen_wieder_weniger():
-    assert V.schwelle_zeile("fehler", 1.0, "fest")["sitzt"] == 1
-    assert V.schwelle_zeile("fehler", 0.016, "fest")["sitzt"] == 30
-    assert "Startwert 1, W = 50, β = 1: 1 von 30" in README
+def test_fester_startwert_bei_sehr_grossem_beta_sitzen_wieder_weniger():
+    assert [V.schwelle_zeile("fehler", b, "fest")["sitzt"] for b in (0.02, 0.05, 1.0)] == [28, 14, 1]
+    bstern = S.beta_stern(min(z["v_lampe"] for z in V.lies("nfl_vstern.csv")), 50, 1.0)      # Startwert 1 liegt unter jedem V*
+    assert round(0.02 / bstern) == 8
+    assert "rund 8 × β*, noch 28 von 30; bei β = 0,05 noch 14, bei β = 1 einer" in README
+
+
+def test_beta_ist_das_vielfache_der_schwelle_des_jeweiligen_lagers():
+    v = {z["seed"]: z["v_lampe"] for z in V.lies("nfl_vstern.csv")}
+    zeilen = V.waehle("nfl_werte.csv", bonus="fehler", werte=50)
+    for z in zeilen:
+        start = None if z["start"] == "opt" else float(z["start"])
+        assert z["beta"] == pytest.approx(z["faktor"] * S.beta_stern(v[z["seed"]], 50, start), rel=1e-9)
+    assert len({z["beta"] for z in zeilen if z["start"] == "opt" and z["faktor"] == 1.0}) > 1    # nicht ein gemeinsamer Median
+    assert "mit der Schwelle β* des\njeweiligen Lagers" in README
+
+
+def test_nur_ein_startwert_unter_v_stern_senkt_die_schwelle():
+    def je_lager(start):
+        return {z["seed"]: z["beta"] for z in V.waehle("nfl_werte.csv", bonus="fehler", werte=50, start=start, faktor=1.0)}
+
+    opt, zwei, zehn = je_lager("opt"), je_lager("2"), je_lager("10")
+    assert all(zwei[s] < opt[s] for s in opt)
+    assert all(zehn[s] == pytest.approx(opt[s], rel=1e-9) for s in opt)
+    assert "nur ein Startwert unter V* senkt sie" in README
 
 
 def test_w2_mehrheit_erst_ab_1_7():

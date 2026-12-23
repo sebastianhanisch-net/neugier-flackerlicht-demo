@@ -44,7 +44,7 @@ selbst.
 
 ### Die Schwelle
 
-Über die 30 Lager reicht V* am Lampenfeld von 3,24 bis 4,72, Median 4,36; bei W = 50 ist die Schwelle im Median β* = 0,011.
+Über die 30 Lager reicht V* am Lampenfeld von 3,24 bis 4,72, Median 4,36; die Schwelle wird je Lager mit seinem V* berechnet und ist bei W = 50 im Median β* = 0,011.
 
 Bei W = 50 (je Zelle: mittlerer Anteil am Flackerfeld in den letzten 10 %, beim Vorhersagefehler auch die Läufe, die sitzen, und überall die
 ungelösten Läufe von 30):
@@ -66,7 +66,8 @@ ungelösten Läufe von 30):
 
 Zählbonus und Lernfortschritt sitzen in keiner dieser Zeilen (kein Lauf erreicht 50 %); bei großem β verlieren sie aber das Ziel.
 
-**Sprung über die Zahl der Anzeigen W** (Vorhersagefehler, optimistischer Start: Läufe von 30, die sitzen, bei β = f × β*; β* der Median):
+**Sprung über die Zahl der Anzeigen W** (Vorhersagefehler, optimistischer Start: Läufe von 30, die sitzen, bei β = f × β* mit der Schwelle β* des
+jeweiligen Lagers; die Spalte β* nennt den Median über die 30 Lager):
 
 | W | β* | f = 0,5 | 0,85 | 1,0 | 1,15 | 1,4 | 2,0 | 3,0 |
 |---|---|---|---|---|---|---|---|---|
@@ -81,7 +82,8 @@ Zählbonus und Lernfortschritt sitzen in keiner dieser Zeilen (kein Lauf erreich
 Für W = 5 bis 100 springt der Anteil zwischen β* und 1,15 × β*. Bei W = 2 springt er erst später, bei W = 200 sitzen schon unter der Schwelle
 einige Läufe (meist vorübergehend, siehe unten).
 
-**Fester Startwert** (die Schwelle nutzt dann min(Startwert, V*); dieselbe Zählung bei β = f × β*):
+**Fester Startwert** (die Schwelle nutzt dann min(Startwert, V*): nur ein Startwert unter V* senkt sie, 10 liegt darüber und lässt sie wie beim
+optimistischen Start; dieselbe Zählung, β = f × β* je Lager, Spalte β* wieder der Median):
 
 | Startwert | W | β* | f = 0,85 | 1,0 | 1,15 | 1,4 |
 |---|---|---|---|---|---|---|
@@ -173,8 +175,8 @@ mindestens 26.
 * Die Formel setzt gleich wahrscheinliche Anzeigen voraus (ln W). Bei schiefer Verteilung müsste die Entropie stehen; nicht gemessen.
 * Die Formel trifft nicht in jedem Fall: W = 2 springt erst später; bei W = 200 sitzen Läufe schon darunter (bei 0,95 × β* einer von 30 auch nach
   1 000 000 Schritten), mit Startwert 10 die Mehrheit
-  (nach 100 000 Schritten, später nicht mehr). Mit festem Startwert gilt sie nur nahe der Schwelle: weit darüber sitzen wieder weniger Läufe
-  (Startwert 1, W = 50, β = 1: 1 von 30).
+  (nach 100 000 Schritten, später nicht mehr). Bei festem Startwert und sehr großem β sitzen wieder weniger Läufe (Startwert 1, W = 50: bei
+  β = 0,02, rund 8 × β*, noch 28 von 30; bei β = 0,05 noch 14, bei β = 1 einer).
 * „Für immer“ heißt nur: bis 1 000 000 Schritte.
 * Lerner ohne Modell: ein planender Lerner mit demselben Bonus ist nicht gemessen.
 * Die Zahlen β der drei Boni sind nicht vergleichbar (verschiedene Größen).
