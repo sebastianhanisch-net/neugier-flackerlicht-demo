@@ -1,0 +1,9 @@
+flacker,verfahren,alpha,q0,beta,abstimm_median,abstimm_ausfaelle
+0,opt,0.5,1.0,,4214.5,0
+0,zahl,0.5,3.0,0.001,4319.5,0
+0,fehler,0.5,1.0,0.001,4427.0,0
+0,fortschritt,1.0,1.0,0.001,3186.0,0
+1,opt,0.3,3.0,,12140.0,0
+1,zahl,0.1,0.3,0.001,25805.0,0
+1,fehler,0.1,1.0,0.001,32599.5,0
+1,fortschritt,0.1,0.3,0.001,26850.5,0
